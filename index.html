@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Alex Rivera | Front-End Developer & Designer</title>
+  <meta name="description" content="Alex Rivera is a front-end developer and UI designer who builds fast, accessible, and beautiful websites. Based in New Delhi, India." />
+  <meta name="keywords" content="front-end developer, UI designer, HTML, CSS, JavaScript, web accessibility, portfolio, New Delhi" />
+  <meta name="author" content="Alex Rivera" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alexrivera.dev/" />
+  <meta property="og:title" content="Alex Rivera | Front-End Developer & Designer" />
+  <meta property="og:description" content="Portfolio and blog by Alex Rivera — crafting accessible, performant web experiences." />
+  <meta property="og:image" content="https://alexrivera.dev/preview.png" />
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@alexrivera_dev" />
+  <meta name="twitter:title" content="Alex Rivera | Front-End Developer" />
+  <meta name="twitter:description" content="Portfolio & blog by Alex Rivera." />
+  <meta name="twitter:image" content="https://alexrivera.dev/preview.png" />
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://alexrivera.dev/" />
+
+  <!-- Favicon (SVG inline — no file needed) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='20' fill='white'%3EA%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---- Reset ---- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ---- Base ---- */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0e17;
+      color: #e8e8f0;
+      line-height: 1.7;
+    }
+
+    /* ---- Skip Link (Accessibility) ---- */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: #4f46e5;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      text-decoration: none;
+      z-index: 9999;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---- Container ---- */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ---- HEADER ---- */
+    header {
+      background: rgba(15, 14, 23, 0.92);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      padding-bottom: 18px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    .logo span { color: #818cf8; }
+
+    /* ---- NAV ---- */
+    nav ul { list-style: none; display: flex; gap: 36px; }
+
+    nav a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #a0a0b8;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a[aria-current="page"] { color: #818cf8; }
+
+    /* ---- HERO ---- */
+    #hero {
+      padding: 100px 0 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative blob behind hero — */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 640px;
+      height: 420px;
+      background: radial-gradient(ellipse at center, rgba(99,102,241,0.25) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #hero .container { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #818cf8;
+      background: rgba(129,140,248,0.12);
+      border: 1px solid rgba(129,140,248,0.3);
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 22px;
+    }
+    h1 span { color: #818cf8; }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #8888a8;
+      max-width: 500px;
+      margin: 0 auto 40px;
+    }
+
+    .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 30px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #4f46e5;
+      color: #fff;
+      border: 2px solid #4f46e5;
+    }
+    .btn-primary:hover { background: #4338ca; border-color: #4338ca; }
+    .btn-ghost {
+      background: transparent;
+      color: #818cf8;
+      border: 2px solid rgba(129,140,248,0.35);
+    }
+    .btn-ghost:hover { background: rgba(129,140,248,0.08); border-color: #818cf8; }
+
+    /* ---- SECTION shared ---- */
+    section { padding: 72px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #818cf8;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .section-lead { color: #8888a8; max-width: 560px; margin-bottom: 44px; font-size: 1rem; }
+
+    /* ---- ABOUT ---- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-text p { color: #b0b0c8; margin-bottom: 16px; }
+
+    .skills-box {
+      background: #1a1928;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .skills-box h3 {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #5f5f80;
+      margin-bottom: 16px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: rgba(129,140,248,0.1);
+      color: #a5b4fc;
+      border: 1px solid rgba(129,140,248,0.2);
+      padding: 5px 14px;
+      border-radius: 99px;
+    }
+
+    /* ---- CARDS (projects + blog) ---- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
+    }
+
+    /* Each project/post = <article> (self-contained, distributable) */
+    article {
+      background: #1a1928;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.22s, transform 0.22s;
+    }
+    article:hover {
+      border-color: rgba(129,140,248,0.45);
+      transform: translateY(-4px);
+    }
+
+    /* CSS colour thumb — never breaks, no external request */
+    .card-thumb {
+      width: 100%;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .t-indigo  { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); }
+    .t-teal    { background: linear-gradient(135deg, #042f2e 0%, #0f766e 100%); }
+    .t-violet  { background: linear-gradient(135deg, #2e1065 0%, #6b21a8 100%); }
+    .t-amber   { background: linear-gradient(135deg, #292524 0%, #92400e 100%); }
+    .t-rose    { background: linear-gradient(135deg, #1f1f2e 0%, #9f1239 100%); }
+    .t-sky     { background: linear-gradient(135deg, #082f49 0%, #0369a1 100%); }
+
+    .card-body { padding: 22px; }
+
+    .card-meta {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #5f5f80;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    article h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #e8e8f0;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    article p { font-size: 0.88rem; color: #8080a0; line-height: 1.6; }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #818cf8;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .card-link:hover { border-bottom-color: #818cf8; }
+
+    /* ---- CONTACT ---- */
+    #contact { text-align: center; }
+    #contact p {
+      color: #8888a8;
+      max-width: 420px;
+      margin: 12px auto 36px;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: #0a0912;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 32px 0;
+    }
+
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy { font-size: 0.82rem; color: #5f5f80; }
+
+    footer nav ul { gap: 20px; }
+    footer nav a { font-size: 0.82rem; color: #5f5f80; text-decoration: none; }
+    footer nav a:hover { color: #818cf8; }
+
+    /* ---- Focus styles (Accessibility) ---- */
+    :focus-visible {
+      outline: 2px solid #818cf8;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 660px) {
+      .about-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 18px; }
+      footer .container { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip link: lets keyboard/screen-reader users bypass navigation -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ======================================================
+       HEADER — site-wide branding + primary navigation
+       <header> is a landmark region for assistive technology
+  ====================================================== -->
+  <header>
+    <div class="container">
+      <a class="logo" href="/" aria-label="Alex Rivera — go to homepage">
+        Alex<span>.</span>
+      </a>
+
+      <!-- <nav> marks a navigation block.
+           aria-label tells screen readers which nav this is. -->
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================
+       MAIN — dominant page content (only one <main> per page)
+       id="main-content" is the skip-link target
+  ====================================================== -->
+  <main id="main-content">
+
+    <!-- == SECTION: Hero ==
+         aria-labelledby connects the section to its visible <h1>
+         so assistive tech announces the region name. -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <span class="hero-badge" aria-label="Status: available for projects">
+          &#x2022; Available for projects
+        </span>
+        <h1 id="hero-heading">
+          Building the <span>web</span><br />
+          one pixel at a time.
+        </h1>
+        <p class="hero-desc">
+          I'm a front-end developer &amp; UI designer focused on
+          performance, accessibility, and interfaces that feel alive.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#work">View my work</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- == SECTION: About == -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <span class="section-label">About</span>
+        <h2 id="about-heading">Who I am</h2>
+        <p class="section-lead">A self-taught developer who cares deeply about the craft.</p>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Hi, I'm Alex — five years of turning design mockups into
+              responsive, accessible websites. I believe every pixel has a
+              purpose and every line of code should earn its place.
+            </p>
+            <p>
+              I care about clean markup, thoughtful animations, and
+              performance budgets that actually get hit.
+            </p>
+            <p>
+              Off the screen I'm hiking somewhere remote, contributing to
+              open-source, or writing about the open web.
+            </p>
+          </div>
+
+          <!-- <aside> = supplementary info related to the section,
+               not central to the main content flow. -->
+          <aside class="skills-box" aria-label="Skills and tools">
+            <h3>Core Stack</h3>
+            <ul class="tags" role="list">
+              <li class="tag">HTML5</li>
+              <li class="tag">CSS3</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">React</li>
+              <li class="tag">Figma</li>
+              <li class="tag">Git</li>
+              <li class="tag">Accessibility</li>
+              <li class="tag">SEO</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- == SECTION: Work ==
+         <article> = self-contained content that could stand alone
+         (own heading, description, link — publishable independently) -->
+    <section id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <span class="section-label">Work</span>
+        <h2 id="work-heading">Selected Projects</h2>
+        <p class="section-lead">A handful of things I've shipped recently.</p>
+
+        <div class="cards">
+
+          <!-- ARTICLE: each card is an independent content unit -->
+          <article aria-labelledby="proj1-title">
+            <!-- role="img" + aria-label on the thumb demonstrates
+                 the alt attribute concept without a real <img> -->
+            <div class="card-thumb t-indigo" role="img"
+                 aria-label="Dashboard UI showing analytics charts and KPI cards">
+              &#x1F4CA;
+            </div>
+            <div class="card-body">
+              <p class="card-meta">
+                <time datetime="2024-11">Nov 2024</time> &middot; React &middot; CSS
+              </p>
+              <h3 id="proj1-title">Pulse Dashboard</h3>
+              <p>Real-time analytics for a SaaS startup. Data density without
+                 sacrificing readability.</p>
+              <a class="card-link" href="#work"
+                 aria-label="View details for Pulse Dashboard">
+                View project &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article aria-labelledby="proj2-title">
+            <div class="card-thumb t-teal" role="img"
+                 aria-label="E-commerce product page with large botanical photography">
+              &#x1F6CD;&#xFE0F;
+            </div>
+            <div class="card-body">
+              <p class="card-meta">
+                <time datetime="2024-07">Jul 2024</time> &middot; HTML &middot; CSS
+              </p>
+              <h3 id="proj2-title">Bloom Store</h3>
+              <p>E-commerce redesign for a botanical brand. WCAG AA compliant,
+                 98 Lighthouse score.</p>
+              <a class="card-link" href="#work"
+                 aria-label="View details for Bloom Store">
+                View project &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article aria-labelledby="proj3-title">
+            <div class="card-thumb t-violet" role="img"
+                 aria-label="Terminal window showing a CLI tool running scaffold commands">
+              &#x1F4BB;
+            </div>
+            <div class="card-body">
+              <p class="card-meta">
+                <time datetime="2024-03">Mar 2024</time> &middot; JS &middot; Node
+              </p>
+              <h3 id="proj3-title">Devlog CLI</h3>
+              <p>Command-line tool to scaffold blog posts with front-matter
+                 and git hooks.</p>
+              <a class="card-link" href="#work"
+                 aria-label="View details for Devlog CLI">
+                View project &rarr;
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- == SECTION: Blog ==
+         Each post is an <article>: independent, syndicatable, reusable. -->
+    <section id="blog" aria-labelledby="blog-heading">
+      <div class="container">
+        <span class="section-label">Blog</span>
+        <h2 id="blog-heading">Recent Writing</h2>
+        <p class="section-lead">Thoughts on HTML, CSS, accessibility, and the open web.</p>
+
+        <div class="cards">
+
+          <article aria-labelledby="post1-title">
+            <div class="card-thumb t-amber" role="img"
+                 aria-label="Illustration of a magnifying glass over an image representing alt text">
+              &#x267F;
+            </div>
+            <div class="card-body">
+              <p class="card-meta">
+                <time datetime="2025-04-10">Apr 10, 2025</time> &middot; Accessibility
+              </p>
+              <h3 id="post1-title">Why alt text is never "just" alt text</h3>
+              <p>Context, intent, and knowing when an empty alt is the
+                 right choice.</p>
+              <a class="card-link" href="#blog"
+                 aria-label="Read: Why alt text is never just alt text">
+                Read article &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article aria-labelledby="post2-title">
+            <div class="card-thumb t-sky" role="img"
+                 aria-label="HTML code snippet showing semantic landmark elements">
+              &#x1F3F7;&#xFE0F;
+            </div>
+            <div class="card-body">
+              <p class="card-meta">
+                <time datetime="2025-02-22">Feb 22, 2025</time> &middot; HTML
+              </p>
+              <h3 id="post2-title">Semantic HTML is your best CSS preprocessor</h3>
+              <p>How native elements like header, nav, and article cut the CSS
+                 you need to write.</p>
+              <a class="card-link" href="#blog"
+                 aria-label="Read: Semantic HTML is your best CSS preprocessor">
+                Read article &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article aria-labelledby="post3-title">
+            <div class="card-thumb t-rose" role="img"
+                 aria-label="Search engine results page with a highlighted meta description">
+              &#x1F50D;
+            </div>
+            <div class="card-body">
+              <p class="card-meta">
+                <time datetime="2025-01-05">Jan 5, 2025</time> &middot; SEO
+              </p>
+              <h3 id="post3-title">Meta tags that actually move the needle in 2025</h3>
+              <p>OG tags, canonical URLs, structured data — which ones Google
+                 truly cares about.</p>
+              <a class="card-link" href="#blog"
+                 aria-label="Read: Meta tags that move the needle in 2025">
+                Read article &rarr;
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- == SECTION: Contact == -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <span class="section-label">Contact</span>
+        <h2 id="contact-heading">Let's Build Something</h2>
+        <p>
+          Open to freelance projects and full-time roles.
+          Have an idea or just want to say hi?
+        </p>
+        <a class="btn btn-primary" href="mailto:hello@alexrivera.dev">
+          Say hello &rarr;
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       FOOTER — authorship, copyright, supplementary navigation
+       <footer> is a landmark; assistive tech can jump to it
+  ====================================================== -->
+  <footer>
+    <div class="container">
+      <p class="footer-copy">
+        &copy; <time datetime="2026">2026</time> Alex Rivera.
+        Built with HTML &amp; CSS only.
+      </p>
+
+      <!-- Second <nav> gets its own aria-label so screen readers
+           can tell it apart from the primary navigation above. -->
+      <nav aria-label="Footer navigation">
+        <ul>
+          <li>
+            <a href="https://github.com" target="_blank"
+               rel="noopener noreferrer"
+               aria-label="GitHub profile (opens in new tab)">GitHub</a>
+          </li>
+          <li>
+            <a href="https://linkedin.com" target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LinkedIn profile (opens in new tab)">LinkedIn</a>
+          </li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
